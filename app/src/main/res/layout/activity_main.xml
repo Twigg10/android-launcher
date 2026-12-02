@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:paddingStart="28dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="20dp">
+
+    <!-- ზედა ნაწილი: საათი + ბარათები (მიმართულება კოდში იცვლება) -->
+    <LinearLayout
+        android:id="@+id/top"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/clockCol"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.42"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/promptLine"
+                style="@style/Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
+
+            <TextClock
+                android:id="@+id/clock"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="160sp"
+                android:autoSizeMinTextSize="40sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="sans-serif-thin"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/fg" />
+
+            <TextView
+                android:id="@+id/dateText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:textColor="@color/dim"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/sysInfo"
+                style="@style/Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingMultiplier="1.3"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/rightPane"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="32dp"
+            android:layout_weight="0.58">
+
+            <LinearLayout
+                android:id="@+id/grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardWeather"
+                        style="@style/Card"
+                        android:layout_marginEnd="12dp">
+
+                        <TextView
+                            style="@style/CardHeader"
+                            android:text="weather.json" />
+
+                        <TextView
+                            android:id="@+id/weatherText"
+                            style="@style/Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingMultiplier="1.25"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardCal"
+                        style="@style/Card">
+
+                        <TextView
+                            style="@style/CardHeader"
+                            android:text="git log --today" />
+
+                        <TextView
+                            android:id="@+id/calText"
+                            style="@style/Mono"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingMultiplier="1.5"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardSys"
+                        style="@style/Card"
+                        android:layout_marginEnd="12dp">
+
+                        <TextView
+                            style="@style/CardHeader"
+                            android:text="htop" />
+
+                        <LinearLayout style="@style/StatRow">
+                            <TextView style="@style/StatLabel" android:text="battery" />
+                            <TextView android:id="@+id/batVal" style="@style/StatValue" />
+                        </LinearLayout>
+                        <ProgressBar android:id="@+id/batBar" style="@style/Bar" />
+
+                        <LinearLayout style="@style/StatRow">
+                            <TextView style="@style/StatLabel" android:text="storage" />
+                            <TextView android:id="@+id/stoVal" style="@style/StatValue" />
+                        </LinearLayout>
+                        <ProgressBar android:id="@+id/stoBar" style="@style/Bar" />
+
+                        <LinearLayout style="@style/StatRow">
+                            <TextView style="@style/StatLabel" android:text="ram" />
+                            <TextView android:id="@+id/ramVal" style="@style/StatValue" />
+                        </LinearLayout>
+                        <ProgressBar android:id="@+id/ramBar" style="@style/Bar" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardMusic"
+                        style="@style/Card">
+
+                        <TextView
+                            style="@style/CardHeader"
+                            android:text="now_playing" />
+
+                        <TextView
+                            android:id="@+id/musicTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/fg"
+                            android:textSize="18sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/btnPrev"
+                                style="@style/MediaBtn"
+                                android:layout_marginEnd="8dp"
+                                android:contentDescription="წინა"
+                                android:text="prev" />
+
+                            <TextView
+                                android:id="@+id/btnPlay"
+                                style="@style/MediaBtn"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/btn_filled"
+                                android:contentDescription="დაკვრა / პაუზა"
+                                android:text="play"
+                                android:textColor="@color/bg"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnNext"
+                                style="@style/MediaBtn"
+                                android:contentDescription="შემდეგი"
+                                android:text="next" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/results"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/card"
+                android:divider="@null"
+                android:padding="8dp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ძებნის ხაზი -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/promptGlyph"
+            style="@style/Mono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:text=">"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/search"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:fontFamily="monospace"
+            android:hint="open (აპის ძებნა)"
+            android:imeOptions="actionGo"
+            android:importantForAutofill="no"
+            android:inputType="text|textNoSuggestions"
+            android:singleLine="true"
+            android:textColor="@color/fg"
+            android:textColorHint="@color/muted"
+            android:textCursorDrawable="@drawable/cursor_block"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- დამაგრებული აპები -->
+    <LinearLayout
+        android:id="@+id/favRow"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal" />
+</LinearLayout>
